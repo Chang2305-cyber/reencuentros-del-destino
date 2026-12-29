@@ -1,4 +1,4 @@
-# Tinta Abierta
+# Reencuentros del destino
 
 Plataforma literaria para leer poemas, escritos, frases y libros.
 Creada por Heberto Chang.

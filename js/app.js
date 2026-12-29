@@ -222,7 +222,7 @@
             <p class="antetitulo">Autor fundador</p>
             <div class="autor-fila" style="margin-bottom:1.2rem">
               <div class="avatar ${fundador.color}" aria-hidden="true">${fundador.iniciales}</div>
-              <div><h2 style="margin:0">${esc(fundador.nombre)}</h2><p class="suave" style="margin:0">Fundador de Tinta Abierta</p></div>
+              <div><h2 style="margin:0">${esc(fundador.nombre)}</h2><p class="suave" style="margin:0">Fundador de Reencuentros del destino</p></div>
             </div>
             <blockquote class="cita-fundador">${esc(fundador.bio)}</blockquote>
             <p style="margin-top:1.2rem"><a href="#/autor/heberto-chang"><strong>Conoce su espacio →</strong></a></p>
@@ -238,7 +238,7 @@
           </div>` : `<div class="hoja">
             <p class="antetitulo">Tu voz también cabe aquí</p>
             <h3 style="font-size:1.6rem">¿Escribes poemas, relatos o frases?</h3>
-            <p style="font-family:var(--serif-texto);font-size:1.05rem">Tinta Abierta está abierta a nuevas voces. Envía tu obra y, si encaja con el espíritu de la página, la publicaremos con tu nombre. Tú conservas todos los derechos.</p>
+            <p style="font-family:var(--serif-texto);font-size:1.05rem">Esta página está abierta a nuevas voces. Envía tu obra y, si encaja con el espíritu de la página, la publicaremos con tu nombre. Tú conservas todos los derechos.</p>
             <a class="boton boton--vino" href="#/publicar">Envía tu obra</a>
           </div>`}
 </div>
@@ -266,7 +266,7 @@
       <section class="llamado">
         <div class="contenedor angosto">
           <h2>Toda palabra merece un lector.</h2>
-          <p>¿Escribes? Envíanos tu poema, relato o frase. Si encaja con el espíritu de Tinta Abierta, lo publicaremos con tu nombre, y tú conservas todos los derechos.</p>
+          <p>¿Escribes? Envíanos tu poema, relato o frase. Si encaja con el espíritu de Reencuentros del destino, lo publicaremos con tu nombre, y tú conservas todos los derechos.</p>
           <div class="grupo-botones" style="justify-content:center">
             <a class="boton boton--oro2" href="#/publicar">Envía tu obra</a>
             <a class="boton" href="#/biblioteca">Explorar la biblioteca</a>
@@ -439,7 +439,7 @@
     return `
       <section class="seccion contenedor">
         <h1>Autores</h1>
-        <p class="suave">Las voces que dan vida a Tinta Abierta.</p>
+        <p class="suave">Las voces que dan vida a Reencuentros del destino.</p>
         <div class="hoja" style="margin:2rem 0">
           <p class="antetitulo">Autor fundador</p>
           <div class="autor-fila">
@@ -463,7 +463,7 @@
         <div class="autor-fila" style="align-items:flex-start;flex-wrap:wrap">
           <div class="avatar avatar--grande ${esc(autor.color)}" aria-hidden="true">${esc(autor.iniciales)}</div>
           <div style="flex:1;min-width:260px">
-            ${autor.fundador ? `<p class="antetitulo">Autor fundador de Tinta Abierta</p>` : ""}
+            ${autor.fundador ? `<p class="antetitulo">Autor fundador de Reencuentros del destino</p>` : ""}
             <h1>${esc(autor.nombre)}</h1>
             <p class="suave">${esc(autor.generos)} · ${obras.length} ${obras.length === 1 ? "obra" : "obras"}</p>
             <p>${autor.insignias.map((i) => `<span class="insignia">✦ ${esc(i)}</span>`).join(" ")}</p>
@@ -515,7 +515,7 @@
     return `
       <section class="seccion contenedor angosto">
         <h1>Envía tu obra</h1>
-        <p style="font-family:var(--serif-texto);font-size:1.15rem">¿Escribes poemas, relatos o frases? Compártelos con Tinta Abierta. Leemos cada envío con cariño y, si encaja con el espíritu de la página, lo publicamos con tu nombre.</p>
+        <p style="font-family:var(--serif-texto);font-size:1.15rem">¿Escribes poemas, relatos o frases? Compártelos con Reencuentros del destino. Leemos cada envío con cariño y, si encaja con el espíritu de la página, lo publicamos con tu nombre.</p>
         <ul>
           <li><strong>Tú conservas todos los derechos</strong> de tu obra. Puedes pedir que la retiremos cuando quieras.</li>
           <li>Envía solo textos <strong>escritos por ti</strong>.</li>
@@ -552,7 +552,7 @@
       if (!$("#o-autoria").checked) { error.textContent = "Confirma que eres el autor del texto."; return null; }
       error.textContent = "";
       return {
-        asunto: `Envío para Tinta Abierta: ${v("o-titulo")}`,
+        asunto: `Envío para Reencuentros del destino: ${v("o-titulo")}`,
         cuerpo: `Nombre: ${v("o-nombre")}\nCorreo: ${v("o-correo")}\nCategoría: ${$("#o-tipo").value}\nTítulo: ${v("o-titulo")}\n\n${$("#o-texto").value.trim()}\n\n---\nSobre mí: ${v("o-bio") || "(sin datos)"}\n\nConfirmo que soy el autor de este texto.`
       };
     }
@@ -591,7 +591,7 @@
     const paginas = {
       historia: `
         <h2>Nuestra historia</h2>
-        <p>Tinta Abierta nació como un espacio de convivencia entre autores y lectores: un lugar para leer, aprender y comentar buena literatura, y donde cualquiera puede publicar su obra.</p>
+        <p>Reencuentros del destino nació como un espacio de convivencia entre autores y lectores: un lugar para leer, aprender y comentar buena literatura, y donde cualquiera puede publicar su obra.</p>
         <blockquote class="cita-fundador">Soy Heberto Chang, un escritor principiante que ama la escritura. Creé este espacio para apreciar el arte que hay detrás de cada palabra.</blockquote>
         <p style="margin-top:1rem"><a href="#/autor/${fundador.id}"><strong>Conoce a Heberto Chang →</strong></a></p>
         <h2>Nuestro propósito</h2>
@@ -622,7 +622,7 @@
         <div class="texto-legal">
           <h2>Política de privacidad</h2>
           <p><em>Borrador para adaptar antes del lanzamiento.</em></p>
-          <p><strong>Qué guardamos:</strong> Tinta Abierta no tiene cuentas de usuario. Tus preferencias (modo nocturno, tamaño de letra, favoritos, autores seguidos y progreso de lectura) se guardan solo en tu navegador, mediante almacenamiento local, y puedes borrarlas limpiando los datos del sitio.</p>
+          <p><strong>Qué guardamos:</strong> Reencuentros del destino no tiene cuentas de usuario. Tus preferencias (modo nocturno, tamaño de letra, favoritos, autores seguidos y progreso de lectura) se guardan solo en tu navegador, mediante almacenamiento local, y puedes borrarlas limpiando los datos del sitio.</p>
           <p><strong>Cookies:</strong> no usamos cookies de publicidad ni de seguimiento. Las fuentes tipográficas se cargan desde Google Fonts.</p>
           <p><strong>Si nos escribes o envías una obra:</strong> usaremos tu nombre y tu correo solo para responderte y, si lo publicamos, para firmar tu obra con tu nombre. Nunca compartiremos ni venderemos tus datos. Puedes pedir que borremos tus mensajes o retiremos tu obra cuando quieras.</p>
           <p><strong>Contacto:</strong> para cualquier asunto de privacidad, usa el formulario de contacto.</p>
@@ -632,7 +632,7 @@
           <h2>Términos de uso</h2>
           <p><em>Borrador para adaptar antes del lanzamiento.</em></p>
           <h2>Derechos de autor</h2>
-          <p>Cada autor conserva todos los derechos sobre su obra. Al enviarla a Tinta Abierta, solo nos autorizas a publicarla en esta página con tu nombre. Puedes pedir que la retiremos cuando quieras.</p>
+          <p>Cada autor conserva todos los derechos sobre su obra. Al enviarla a Reencuentros del destino, solo nos autorizas a publicarla en esta página con tu nombre. Puedes pedir que la retiremos cuando quieras.</p>
           <h2>Uso aceptable</h2>
           <p>Los envíos deben respetar las normas de la comunidad. Podemos no publicar o retirar el contenido que las incumpla.</p>
           <h2>Responsabilidad</h2>
@@ -642,7 +642,7 @@
     };
     return `
       <section class="seccion contenedor angosto">
-        <h1>Acerca de Tinta Abierta</h1>
+        <h1>Acerca de Reencuentros del destino</h1>
         <nav class="pestanas" aria-label="Secciones de Acerca de">
           ${Object.keys(secciones).map((k) => `<a href="#/acerca/${k}" ${k === sub ? 'aria-current="page"' : ""}>${secciones[k]}</a>`).join("")}
         </nav>
@@ -660,7 +660,7 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)) { error.textContent = "Escribe un correo válido."; return; }
       error.textContent = "";
       const cuerpo = `Nombre: ${d.nombre}\nCorreo: ${d.correo}\n\n${d.mensaje}`;
-      location.href = `mailto:${CONFIG.correoContacto}?subject=${encodeURIComponent(d.asunto || "Mensaje desde Tinta Abierta")}&body=${encodeURIComponent(cuerpo)}`;
+      location.href = `mailto:${CONFIG.correoContacto}?subject=${encodeURIComponent(d.asunto || "Mensaje desde Reencuentros del destino")}&body=${encodeURIComponent(cuerpo)}`;
     });
   }
 
@@ -701,14 +701,14 @@
       render(true);
     }
     if (accion === "compartir") {
-      const datos = { title: b.dataset.titulo + " — Tinta Abierta", url: b.dataset.url };
+      const datos = { title: b.dataset.titulo + " — Reencuentros del destino", url: b.dataset.url };
       if (navigator.share) navigator.share(datos).catch(() => {});
       else copiar(datos.url, "Enlace copiado. ¡Compártelo donde quieras!");
     }
     if (accion === "copiar-frase") {
       const seleccion = String(window.getSelection() || "").trim();
       if (!seleccion) { avisar("Primero selecciona una frase del texto."); return; }
-      copiar(`“${seleccion}” — ${b.dataset.autor}, en Tinta Abierta`, "Frase copiada con su autor");
+      copiar(`“${seleccion}” — ${b.dataset.autor}, en Reencuentros del destino`, "Frase copiada con su autor");
     }
   });
 
@@ -747,7 +747,7 @@
       if (destino === activa) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     const h1 = $("h1", main);
-    document.title = (h1 && seccion ? h1.textContent + " — " : "") + "Tinta Abierta";
+    document.title = (h1 && seccion ? h1.textContent + " — " : "") + "Reencuentros del destino";
     menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false");
 
     activarFiltros(); activarContacto(); activarEnvioObra();

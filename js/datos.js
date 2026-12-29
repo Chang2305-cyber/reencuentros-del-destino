@@ -6,7 +6,7 @@
    ========================================================= */
 
 const CONFIG = {
-  nombreSitio: "Tinta Abierta",
+  nombreSitio: "Reencuentros del destino",
   // Correo donde llegan los mensajes de contacto y los envíos de obras.
   correoContacto: "hebertojosuechangsilva@gmail.com"
 };

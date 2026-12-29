@@ -223,3 +223,9 @@ textarea { min-height: 140px; resize: vertical; }
 .error { color: #A3242F; font-weight: 500; min-height: 1.4em; margin: 0; }
 html.nocturno .error { color: #F2A3AB; }
 .capitulos__parte { margin: 1rem 0 .2rem; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--vino); font-weight: 600; }
+/* El nombre largo del sitio cabe junto al botón Menú en celulares */
+@media (max-width: 600px) {
+  .logo span { font-size: 1.15rem; }
+  .logo svg { width: 30px; height: 30px; }
+  .cabecera__fila { gap: .6rem; }
+}
