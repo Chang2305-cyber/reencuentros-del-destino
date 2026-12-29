@@ -46,6 +46,14 @@ const COLECCIONES = {
    En "escrito", un párrafo vacío (\n\n) separa párrafos. */
 const OBRAS = [
   {
+    id: "el-eco-de-las-ciudades-silenciosas", tipo: "poema", coleccion: "versos-al-mundo",
+    titulo: "El eco de las ciudades silenciosas", autor: "heberto-chang", fecha: "2026-12-29",
+    etiquetas: ["ciudad", "silencio", "memoria", "amor"],
+    descripcion: "Un poema sobre lo que escucharíamos si la ciudad se callara: los pasos que ya no están, lo que no supimos decir y la valentía de volver a hablar.",
+    lecturas: 0, reacciones: { conmovio: 0, inspiro: 0, encanta: 0 }, color: "color-musgo",
+    texto: "Que hermosa se ve la ciudad desde el balcón de un hogar,\nObservar con asombro el diario vivir y el simple privilegio\nde respirar. Pero ahí, en medio de esa fascinación,\nSurge inevitable la pregunta: ¿Qué pasaría si pudiera\nApagar el ruido de esta inmensa ciudad?, ¿Qué pasaría\nSi por un instante fuera posible escuchar el eco de una\nCiudad silenciosa?.\n\n¿Podríamos acaso escuchar el eco de\nLos pasos que ya no están? O quizás\nEl asfalto nos devolvería las risas que\nPerdimos por no haber aprendido a\nCallar y escuchar. O talvez los muros de\nLas casas nos proyectarían los recuerdos\nDe aquellos que perdimos por no haber\nAprendido a amar.\n\nY que, en el silencio sepulcral de la noche,\nAprendimos a leer, por fin, la carta que\nNunca nos atrevimos a escribir. Y terminar\nEntendiendo, muy tarde, que el amor solo\nHabita en el presente.\n\nY que En medio de esta ciudad silenciosa\nTerminaríamos guardando el eco\nDe lo que fuimos, en la madurez eterna\nDe una ciudad que, al callar, nos devuelve\nLa verdad y nos obliga que al volver a la luz,\nNo busquemos el ruido para olvidar; que llevemos\nEsa paz en el pecho para volver a encontrarnos\nCon el otro, sabiendo que la verdadera fuerza\nNo esta en el silencio, sino en lo que somos capaces\nDe construir, cuando por fin nos atrevemos a hablar"
+  },
+  {
     id: "como-explicar-la-magia-de-la-navidad", tipo: "poema", coleccion: "versos-al-mundo",
     titulo: "¿Cómo explicar la magia de la Navidad?", autor: "heberto-chang", fecha: "2026-12-29",
     etiquetas: ["navidad", "familia", "hogar", "tiempo"],

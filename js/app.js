@@ -745,7 +745,8 @@
       texto: `${autorPorId(o.autor).nombre} publicó ${o.tipo === "libro" ? (o.formato === "verso" ? "un poemario" : "un libro") : o.tipo === "poema" ? "un poema" : o.tipo === "frase" ? "una frase" : "un escrito"}. ${o.descripcion || ""}`,
       enlace: "#/obra/" + o.id, textoEnlace: "Leer ahora"
     }));
-    return [...datos.novedades, ...obras].sort((a, b) => b.fecha.localeCompare(a.fecha));
+    // Con la misma fecha, las obras nuevas van primero
+    return [...obras, ...datos.novedades].sort((a, b) => b.fecha.localeCompare(a.fecha));
   }
   function entradaTablon(e) {
     return `
