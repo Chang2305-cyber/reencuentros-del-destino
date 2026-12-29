@@ -30,11 +30,29 @@ const AUTORES = [
   Colores disponibles: color-vino, color-azul, color-sepia, color-musgo */
 ];
 
+/* ---------- COLECCIONES ----------
+   Espacios aparte dentro de "Obras publicadas". Para poner una obra en una
+   colección, agrégale  coleccion: "versos-al-mundo"  (o el id de otra). */
+const COLECCIONES = {
+  "versos-al-mundo": {
+    nombre: "Versos al mundo",
+    descripcion: "Poemas que miran hacia afuera: a las fechas que compartimos, a la vida y a quienes nos rodean."
+  }
+};
+
 /* ---------- OBRAS ----------
    tipo: "poema" | "escrito" | "frase" | "libro"
    texto: los saltos de línea (\n) se respetan como versos.
    En "escrito", un párrafo vacío (\n\n) separa párrafos. */
 const OBRAS = [
+  {
+    id: "como-explicar-la-magia-de-la-navidad", tipo: "poema", coleccion: "versos-al-mundo",
+    titulo: "¿Cómo explicar la magia de la navidad?", autor: "heberto-chang", fecha: "2026-12-29",
+    etiquetas: ["navidad", "familia", "hogar", "tiempo"],
+    descripcion: "Un poema en prosa sobre lo que de verdad hace mágica la Navidad: el hogar, la mesa compartida y la compañía de quienes amamos.",
+    lecturas: 0, reacciones: { conmovio: 0, inspiro: 0, encanta: 0 }, color: "color-azul",
+    texto: "¿Cómo explicar la magia de la navidad?, Es cuando el hogar se vuelve refugio ,Y compartimos penas y alegrías con una sinceridad que nos reconforta. Esa noche no pesan los años ni las cuentas, no importa la suerte ni el pasado, solo queda el milagro de la mesa, el calor de los nuestros y la certeza de que después de la tormenta siempre renace la paz.\n\nDe niño pensaba que la navidad eran los regalos, al crecer comprendí que el verdadero milagro es la compañía de quienes amamos. Estas fechas nos recuerdan la brevedad del tiempo; por eso, valorar a quienes siguen a nuestro lado se vuelve esencial, guardando en el alma que la magia vive en esa oportunidad de seguir juntos.\n\n¿Entonces cómo puedo explicar la magia de la navidad? La explicara así: Es la oportunidad de estar con quienes amamos y el privilegio de sentir el calor de hogar. Es la noche donde podemos sonreír y vivir como si el mañana fuera perfecto, como si los problemas se esfumaran, como si el tiempo hiciera una pausa para observarnos y la vida nos diera tregua de todas luchas. Como si, solo por una noche, pudiéramos ser felices para siempre."
+  },
   /* ===== Obra de Heberto Chang (poemario en 5 partes, 14 poemas) =====
      "formato: verso" respeta los saltos de línea en cada capítulo. */
   {

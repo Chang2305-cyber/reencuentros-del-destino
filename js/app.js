@@ -112,7 +112,9 @@
   function tarjetaObra(obra) {
     const autor = autorPorId(obra.autor);
     const extracto = obra.tipo === "libro" ? obra.descripcion : obra.texto.split("\n")[0];
-    const etiquetaTipo = obra.tipo !== "libro" ? TIPOS[obra.tipo]
+    const etiquetaTipo = obra.coleccion && typeof COLECCIONES !== "undefined" && COLECCIONES[obra.coleccion]
+      ? `${COLECCIONES[obra.coleccion].nombre} · ${TIPOS[obra.tipo]}`
+      : obra.tipo !== "libro" ? TIPOS[obra.tipo]
       : obra.formato === "verso" ? `Poemario · ${obra.capitulos.length} poemas` : `Libro · ${obra.capitulos.length} capítulos`;
     return `
       <article class="tarjeta revelar">
@@ -157,16 +159,21 @@
       ? { id: poemario.id + "?cap=1", autor: poemario.autor, titulo: poemario.capitulos[0].titulo, texto: poemario.capitulos[0].texto, origen: poemario.titulo }
       : OBRAS.find((o) => o.tipo !== "libro");
     const pestana = params.get("ver") || "destacadas";
+    // Las obras de una colección (p. ej. «Versos al mundo») van en su propio espacio
+    const generales = OBRAS.filter((o) => !o.coleccion);
+    const colecciones = (typeof COLECCIONES === "undefined" ? [] : Object.keys(COLECCIONES))
+      .map((id) => ({ id, ...COLECCIONES[id], obras: OBRAS.filter((o) => o.coleccion === id).sort((a, b) => b.fecha.localeCompare(a.fecha)) }))
+      .filter((c) => c.obras.length);
     const ordenes = {
-      destacadas: [...OBRAS].sort((a, b) => (b.reacciones.encanta + b.reacciones.conmovio) - (a.reacciones.encanta + a.reacciones.conmovio)),
-      recientes: [...OBRAS].sort((a, b) => b.fecha.localeCompare(a.fecha)),
-      leidas: [...OBRAS].sort((a, b) => b.lecturas - a.lecturas)
+      destacadas: [...generales].sort((a, b) => (b.reacciones.encanta + b.reacciones.conmovio) - (a.reacciones.encanta + a.reacciones.conmovio)),
+      recientes: [...generales].sort((a, b) => b.fecha.localeCompare(a.fecha)),
+      leidas: [...generales].sort((a, b) => b.lecturas - a.lecturas)
     };
     const lista = (ordenes[pestana] || ordenes.destacadas).slice(0, 4);
     const fundador = autorPorId("heberto-chang");
     const delMes = AUTORES.find((a) => a.autorDelMes);
     // Pestañas y categorías solo tienen sentido cuando hay varias obras
-    const variasObras = OBRAS.length > 3;
+    const variasObras = generales.length > 3;
     const categoriasConObras = Object.keys(TIPOS_PLURAL).filter((t) => OBRAS.some((o) => o.tipo === t));
     const pest = (id, texto) =>
       `<a href="#/?ver=${id}" ${pestana === id ? 'aria-current="page"' : ""}>${texto}</a>`;
@@ -207,6 +214,18 @@
           </div>
         </div>
         ${rejillaObras(lista)}
+        ${colecciones.map((c) => `
+        <div class="coleccion" aria-labelledby="col-${c.id}">
+          <div class="encabezado-seccion">
+            <div>
+              <p class="antetitulo">Un espacio aparte</p>
+              <h3 id="col-${c.id}" class="coleccion__titulo">${esc(c.nombre)}</h3>
+              <p class="suave" style="margin:0">${esc(c.descripcion)}</p>
+            </div>
+            ${c.obras.length > 4 ? `<a class="boton" href="#/biblioteca?coleccion=${c.id}">Ver todo</a>` : ""}
+          </div>
+          ${rejillaObras(c.obras.slice(0, 4))}
+        </div>`).join("")}
         ${categoriasConObras.length < 2 ? "" : `<div class="categorias">
           ${categoriasConObras.map((t) => `
             <a class="categoria" href="#/biblioteca?tipo=${t}">
@@ -281,6 +300,8 @@
     const tipo = params.get("tipo") || "";
     const autor = params.get("autor") || "";
     const etiqueta = params.get("etiqueta") || "";
+    const coleccion = params.get("coleccion") || "";
+    const listaColecciones = typeof COLECCIONES === "undefined" ? {} : COLECCIONES;
     const orden = params.get("orden") || "recientes";
     const todasEtiquetas = [...new Set(OBRAS.flatMap((o) => o.etiquetas))].sort();
 
@@ -288,7 +309,7 @@
     const normal = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     let lista = OBRAS.filter((o) =>
       (!tipo || o.tipo === tipo) && (!autor || o.autor === autor) &&
-      (!etiqueta || o.etiquetas.includes(etiqueta)) &&
+      (!etiqueta || o.etiquetas.includes(etiqueta)) && (!coleccion || o.coleccion === coleccion) &&
       (!q || normal([o.titulo, o.descripcion, textoCompleto(o), autorPorId(o.autor).nombre, o.etiquetas.join(" ")].join(" ")).includes(normal(q))));
     if (orden === "populares") lista.sort((a, b) => b.lecturas - a.lecturas);
     else if (orden === "antiguas") lista.sort((a, b) => a.fecha.localeCompare(b.fecha));
@@ -304,6 +325,7 @@
           <div class="campo"><label for="f-tipo">Categoría</label><select id="f-tipo" name="tipo">${opcion("", "Todas", tipo)}${Object.keys(TIPOS_PLURAL).map((t) => opcion(t, TIPOS_PLURAL[t], tipo)).join("")}</select></div>
           <div class="campo"><label for="f-autor">Autor</label><select id="f-autor" name="autor">${opcion("", "Todos", autor)}${AUTORES.map((a) => opcion(a.id, a.nombre, autor)).join("")}</select></div>
           <div class="campo"><label for="f-etiqueta">Etiqueta</label><select id="f-etiqueta" name="etiqueta">${opcion("", "Todas", etiqueta)}${todasEtiquetas.map((e) => opcion(e, e, etiqueta)).join("")}</select></div>
+          ${Object.keys(listaColecciones).length ? `<div class="campo"><label for="f-coleccion">Espacio</label><select id="f-coleccion" name="coleccion">${opcion("", "Todos", coleccion)}${Object.keys(listaColecciones).map((c) => opcion(c, listaColecciones[c].nombre, coleccion)).join("")}</select></div>` : ""}
           <div class="campo"><label for="f-orden">Ordenar por</label><select id="f-orden" name="orden">${opcion("recientes", "Más recientes", orden)}${opcion("populares", "Más leídas", orden)}${opcion("antiguas", "Más antiguas", orden)}</select></div>
         </form>
         <p class="suave" aria-live="polite">${lista.length} ${lista.length === 1 ? "obra encontrada" : "obras encontradas"}</p>
@@ -350,8 +372,8 @@
         ${esLibro && guardado && guardado.cap !== cap && !params.get("cap") ? `
           <div class="continuar"><span>Te quedaste en «<strong>${esc(obra.capitulos[guardado.cap - 1].titulo)}</strong>».</span>
           <a class="boton boton--vino" href="#/obra/${esc(obra.id)}?cap=${guardado.cap}">Continuar leyendo</a></div>` : ""}
-        <div class="lector__portada ${esc(obra.color)}" role="img" aria-label="Ilustración de portada de ${esc(obra.titulo)}">${obra.formato === "verso" ? "Poemario" : esc(TIPOS[obra.tipo])}</div>
-        <p class="antetitulo"><a href="#/biblioteca?tipo=${obra.tipo}">${esc(TIPOS_PLURAL[obra.tipo])}</a></p>
+        <div class="lector__portada ${esc(obra.color)}" role="img" aria-label="Ilustración de portada de ${esc(obra.titulo)}">${obra.formato === "verso" ? "Poemario" : obra.coleccion && typeof COLECCIONES !== "undefined" && COLECCIONES[obra.coleccion] ? esc(COLECCIONES[obra.coleccion].nombre + " · " + TIPOS[obra.tipo]) : esc(TIPOS[obra.tipo])}</div>
+        <p class="antetitulo"><a href="#/biblioteca?tipo=${obra.tipo}">${esc(TIPOS_PLURAL[obra.tipo])}</a>${obra.coleccion && typeof COLECCIONES !== "undefined" && COLECCIONES[obra.coleccion] ? ` · <a href="#/biblioteca?coleccion=${esc(obra.coleccion)}">${esc(COLECCIONES[obra.coleccion].nombre)}</a>` : ""}</p>
         <h1 class="lector__titulo">${esc(obra.titulo)}</h1>
         <p class="lector__meta">
           <span>Por <a href="#/autor/${autor.id}"><strong>${esc(autor.nombre)}</strong></a></span>

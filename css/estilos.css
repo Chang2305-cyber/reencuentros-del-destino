@@ -110,7 +110,7 @@ input, select, textarea {
   border-radius: var(--radio); padding: .7rem .9rem; min-height: 44px;
 }
 textarea { min-height: 140px; resize: vertical; }
-.filtros { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; align-items: end; }
+.filtros { display: grid; grid-template-columns: 2fr repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; margin-bottom: 2rem; align-items: end; }
 
 /* 5. PORTADA -------------------------------------------- */
 .portada { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3.5rem; align-items: center; padding: 5rem 0 4rem; }
@@ -229,3 +229,6 @@ html.nocturno .error { color: #F2A3AB; }
   .logo svg { width: 30px; height: 30px; }
   .cabecera__fila { gap: .6rem; }
 }
+/* Colecciones: espacios aparte dentro de "Obras publicadas" (p. ej. «Versos al mundo») */
+.coleccion { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
+.coleccion__titulo { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: .2rem 0 .4rem; font-style: italic; }
