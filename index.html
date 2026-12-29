@@ -34,10 +34,11 @@
       <nav id="menu" class="menu" aria-label="Principal">
         <a href="#/">Inicio</a>
         <a href="#/biblioteca">Biblioteca</a>
+        <a href="#/novedades">Novedades</a>
+        <a href="#/lectores">Lectores</a>
         <a href="#/autores">Autores</a>
         <a href="#/aprende">Aprende</a>
         <a href="#/acerca">Acerca de</a>
-        <a href="#/estanteria">Mi estantería</a>
         <a href="#/publicar">Envía tu obra</a>
       </nav>
 
@@ -49,6 +50,9 @@
     </div>
   </header>
 
+  <!-- Aviso de obra nueva: lo llena js/app.js cuando hay una obra que el lector no ha visto -->
+  <div class="aviso-obra" id="aviso-obra" role="region" aria-label="Obra nueva" hidden></div>
+
   <main id="contenido" tabindex="-1"></main>
 
   <footer class="pie">
@@ -57,6 +61,7 @@
         Un espacio creado por Heberto Chang para apreciar el arte detrás de cada palabra.
         Cada autor conserva los derechos de su obra.</p>
       <nav aria-label="Pie de página" class="pie__enlaces">
+        <a href="#/estanteria">Mi estantería</a>
         <a href="#/acerca">Acerca de</a>
         <a href="#/acerca/normas">Normas de la comunidad</a>
         <a href="#/acerca/contacto">Contacto</a>

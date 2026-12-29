@@ -1,5 +1,5 @@
 /* =========================================================
-   TINTA ABIERTA — Datos de ejemplo
+   REENCUENTROS DEL DESTINO — Datos de la página
    Todo el contenido de la página vive en este archivo.
    Para publicar una obra nueva, copia uno de los modelos que hay al
    final de la lista OBRAS, cambia sus datos y guarda el archivo.
@@ -230,7 +230,88 @@ const APRENDE = {
   ]
 };
 
+/* ---------- RETO DEL MES ----------
+   Cambia el tema y la palabra cada mes. Las participaciones que elijas
+   publicar se agregan en "participaciones" (con permiso de su autor). */
 const RETO = {
-  enunciado: "Escribe un poema de ocho versos sobre una ventana que nadie abre.",
-  reglas: ["Máximo 8 versos.", "Usa al menos un recurso literario (metáfora, anáfora…).", "Envíala desde «Envía tu obra» eligiendo «Participación en el reto»."]
+  mes: "Enero de 2027",
+  tema: "Un reencuentro inesperado",
+  palabra: "regreso",
+  enunciado: "Escribe un poema o un texto breve sobre un reencuentro inesperado. Debe aparecer la palabra «regreso».",
+  fechaLimite: "2027-01-31",
+  reglas: [
+    "Máximo 20 versos o 300 palabras.",
+    "Usa la palabra del mes: «regreso».",
+    "Envíalo desde «Envía tu obra» eligiendo «Participación en el reto»."
+  ],
+  participaciones: [
+    /* Modelo: { nombre: "Nombre del autor", titulo: "Título", texto: "Su texto…" }, */
+  ]
 };
+
+/* ---------- TABLÓN DE ANUNCIOS ----------
+   Novedades de la página, de la más nueva a la más antigua.
+   Las obras nuevas aparecen solas en el tablón: no hace falta anunciarlas aquí. */
+const NOVEDADES = [
+  {
+    fecha: "2026-12-29", titulo: "¡Bienvenidos al tablón de anuncios!",
+    texto: "Aquí encontrarás las novedades de la página: obras nuevas, el reto del mes, la encuesta y los lectores destacados."
+  },
+  {
+    fecha: "2026-12-29", titulo: "Nuevo espacio: «Versos al mundo»",
+    texto: "Un espacio aparte para poemas que miran hacia afuera: las fechas que compartimos, la vida y quienes nos rodean.",
+    enlace: "#/biblioteca?coleccion=versos-al-mundo", textoEnlace: "Visitar «Versos al mundo»"
+  },
+  {
+    fecha: "2026-12-29", titulo: "Tinta Abierta ahora se llama «Reencuentros del destino»",
+    texto: "La página estrena nombre y dirección. Si guardaste el enlace anterior, actualízalo."
+  }
+  /* Modelo:
+  ,{ fecha: "2027-01-05", titulo: "Título del anuncio", texto: "Lo que quieres contar.",
+     enlace: "#/biblioteca", textoEnlace: "Texto del botón" }   ← enlace y textoEnlace son opcionales */
+];
+
+/* ---------- VERSO DE LA SEMANA ----------
+   Un verso para que los lectores lo continúen. Las continuaciones que
+   elijas publicar se agregan en "continuaciones". */
+const VERSO_SEMANA = {
+  semana: "29 de diciembre – 4 de enero",
+  verso: "Mientras tanto, me quedo en el borde del sueño,\ncuidando el único lugar donde todavía te quedas.",
+  autor: "heberto-chang",
+  obra: "desde-que-te-fuiste", cap: 6,
+  continuaciones: [
+    /* Modelo: { nombre: "Nombre del lector", texto: "Sus versos…" }, */
+  ]
+};
+
+/* ---------- ENCUESTA ----------
+   Los votos llegan a tu correo. Cuando los cuentes, escribe el total en "votos".
+   Para una encuesta nueva, cambia la pregunta, las opciones y pon los votos en 0. */
+const ENCUESTA = {
+  id: "proxima-obra-2027-01",
+  pregunta: "¿Qué te gustaría leer después?",
+  cierre: "2027-01-31",
+  opciones: [
+    { id: "amor", texto: "Más poemas de amor y ausencia", votos: 0 },
+    { id: "familia", texto: "Poemas sobre la familia y el hogar", votos: 0 },
+    { id: "relato", texto: "Un relato corto en prosa", votos: 0 },
+    { id: "continuacion", texto: "Una continuación del poemario", votos: 0 }
+  ]
+};
+
+/* ---------- ESPACIO DE LECTORES ----------
+   Los lectores envían sus reacciones y comentarios por correo desde cada obra.
+   Publica aquí solo los que quieras mostrar (el formulario les pide permiso).
+   La página calcula sola la "primera reacción" y el "primer comentario" de cada obra
+   según la fecha. */
+const COMENTARIOS = [
+  /* Modelo:
+  { obra: "como-explicar-la-magia-de-la-navidad", nombre: "Nombre del lector", fecha: "2026-12-30",
+    reaccion: "conmovio", texto: "Su comentario (déjalo vacío si solo envió una reacción)." },
+  reaccion puede ser: "conmovio", "inspiro" o "encanta" */
+];
+
+/* Mejor lector del mes. Déjalo en null hasta que lo elijas. Modelo:
+   { nombre: "Nombre", mes: "Enero de 2027", motivo: "Comentó todas las obras y participó en el reto." } */
+const LECTOR_DEL_MES = null;
+

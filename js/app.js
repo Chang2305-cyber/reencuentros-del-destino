@@ -119,7 +119,7 @@
     return `
       <article class="tarjeta revelar">
         <a href="#/obra/${esc(obra.id)}">
-          <div class="tarjeta__portada ${esc(obra.color)}" aria-hidden="true">${esc(etiquetaTipo)}</div>
+          <div class="tarjeta__portada ${esc(obra.color)}" aria-hidden="true">${esNueva(obra) ? '<span class="sello sello--portada">Nuevo</span>' : ""}${esc(etiquetaTipo)}</div>
           <div class="tarjeta__cuerpo">
             <h3>${esc(obra.titulo)}</h3>
             <p class="tarjeta__extracto">«${esc(extracto.length > 110 ? extracto.slice(0, 110).trim() + "…" : extracto)}»</p>
@@ -264,6 +264,21 @@
         </div>
       </section>
 
+      <section class="seccion contenedor dos-columnas" aria-label="Verso de la semana y encuesta" style="align-items:start">
+        ${bloqueVersoSemana()}
+        ${bloqueEncuesta()}
+      </section>
+
+      <section class="seccion seccion--papel" aria-labelledby="tablon-titulo">
+        <div class="contenedor">
+          <div class="encabezado-seccion">
+            <h2 id="tablon-titulo">Tablón de anuncios</h2>
+            <a class="boton" href="#/novedades">Ver todas las novedades</a>
+          </div>
+          <div class="rejilla">${entradasTablon().slice(0, 3).map(entradaTablon).join("")}</div>
+        </div>
+      </section>
+
       <section class="seccion contenedor dos-columnas" aria-label="Aprende y retos">
         <div>
           <h2>Rincón didáctico</h2>
@@ -275,9 +290,10 @@
           <a class="boton" href="#/aprende">Ir al Rincón didáctico</a>
         </div>
         <div class="reto">
-          <p class="antetitulo">Reto de escritura</p>
-          <h3 style="font-size:1.8rem">${esc(RETO.enunciado)}</h3>
-          <p>Envía tu participación: las mejores aparecerán en la portada.</p>
+          <p class="antetitulo">Reto del mes · ${esc(RETO.mes || "")}</p>
+          <h3 style="font-size:1.8rem">${esc(RETO.tema || RETO.enunciado)}</h3>
+          ${RETO.palabra ? `<p>Palabra del mes: <strong class="palabra-mes">${esc(RETO.palabra)}</strong> · ${esc(textoPlazo())}</p>` : ""}
+          <p>Envía tu texto: los mejores aparecerán en la página con tu nombre.</p>
           <a class="boton" href="#/aprende/retos">Participar en el reto</a>
         </div>
       </section>
@@ -415,6 +431,7 @@
           </div>
         </section>
 
+        ${seccionComentarios(obra, miReaccion)}
 
         <p class="derechos">© ${new Date(obra.fecha).getFullYear()} ${esc(autor.nombre)}. Todos los derechos reservados. El autor conserva los derechos de esta obra; no se permite copiarla sin su permiso.
           <a href="#/acerca/contacto?reporte=${esc(obra.id)}">Reportar contenido inapropiado</a></p>
@@ -512,11 +529,19 @@
     if (sub === "glosario") contenido = `<dl class="glosario angosto">${APRENDE.glosario.map((g) => `<dt>${esc(g.termino)}</dt><dd>${esc(g.def)}</dd>`).join("")}</dl>`;
     if (sub === "retos") contenido = `
       <div class="reto angosto">
-        <p class="antetitulo">Reto de escritura</p>
-        <h2>${esc(RETO.enunciado)}</h2>
+        <p class="antetitulo">Reto del mes · ${esc(RETO.mes || "")} · ${esc(textoPlazo())}</p>
+        <h2>${esc(RETO.tema || "")}</h2>
+        ${RETO.palabra ? `<p>Palabra del mes: <strong class="palabra-mes">${esc(RETO.palabra)}</strong></p>` : ""}
+        <p style="font-family:var(--serif-texto);font-size:1.15rem">${esc(RETO.enunciado)}</p>
         <ul>${RETO.reglas.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        <p>Las mejores participaciones aparecerán en la portada, con el nombre de su autor.</p>
+        ${RETO.fechaLimite ? `<p>Fecha límite: <strong>${formatoFecha(RETO.fechaLimite)}</strong>. Las mejores participaciones aparecerán en la página, con el nombre de su autor.</p>` : ""}
         <a class="boton" href="#/publicar?tipo=Participación en el reto">Enviar mi participación</a>
+      </div>
+      <div class="angosto" style="margin-top:2.5rem">
+        <h2>Participaciones publicadas</h2>
+        ${(RETO.participaciones || []).length ? RETO.participaciones.map((p) => `
+          <article class="ficha" style="margin-bottom:1rem"><h3>${esc(p.titulo)}</h3><div class="lector__texto" style="font-size:1.05rem">${esc(p.texto)}</div><p class="suave">— ${esc(p.nombre)}</p></article>`).join("")
+          : `<div class="vacio">Aún no hay participaciones publicadas este mes. ¡La tuya puede ser la primera!</div>`}
       </div>`;
     return `
       <section class="seccion contenedor">
@@ -626,6 +651,7 @@
           <li><strong>Comentarios constructivos.</strong> Di qué te gustó y qué mejorarías.</li>
           <li><strong>Nada de odio, acoso ni spam.</strong></li>
           <li><strong>Contenido sensible:</strong> avisa al inicio si tu obra trata temas delicados.</li>
+          <li><strong>Comenta con respeto:</strong> las reacciones, los comentarios y las continuaciones del verso deben ser amables con los autores y con los demás lectores.</li>
           <li><strong>Reporta</strong> lo que incumpla estas normas desde el formulario de contacto; lo revisaremos.</li>
         </ol>`,
       contacto: `
@@ -647,6 +673,7 @@
           <p><strong>Qué guardamos:</strong> Reencuentros del destino no tiene cuentas de usuario. Tus preferencias (modo nocturno, tamaño de letra, favoritos, autores seguidos y progreso de lectura) se guardan solo en tu navegador, mediante almacenamiento local, y puedes borrarlas limpiando los datos del sitio.</p>
           <p><strong>Cookies:</strong> no usamos cookies de publicidad ni de seguimiento. Las fuentes tipográficas se cargan desde Google Fonts.</p>
           <p><strong>Si nos escribes o envías una obra:</strong> usaremos tu nombre y tu correo solo para responderte y, si lo publicamos, para firmar tu obra con tu nombre. Nunca compartiremos ni venderemos tus datos. Puedes pedir que borremos tus mensajes o retiremos tu obra cuando quieras.</p>
+          <p><strong>Comentarios, votos y continuaciones:</strong> se envían por correo desde tu propio programa de correo. Solo publicamos tu nombre y tu texto si marcas la casilla de permiso; tu dirección de correo nunca se publica. Puedes pedir que retiremos tu comentario cuando quieras. Tu voto en la encuesta y las obras nuevas que ya viste se recuerdan solo en este navegador.</p>
           <p><strong>Contacto:</strong> para cualquier asunto de privacidad, usa el formulario de contacto.</p>
         </div>`,
       terminos: `
@@ -691,6 +718,289 @@
       <p>Esta página se perdió entre los estantes.</p><a class="boton" href="#/">Volver al inicio</a></section>`;
   }
 
+
+  /* 4b. COMUNIDAD -----------------------------------------
+     Novedades, aviso de obra nueva, verso de la semana, reto del mes,
+     encuesta y espacio de lectores. Todo lo que envían los lectores llega
+     por correo a Heberto, que decide qué se publica en js/datos.js. */
+  const hoyISO = () => new Date().toISOString().slice(0, 10);
+  const diasEntre = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+  // Una obra es "nueva" durante sus primeros 14 días
+  const esNueva = (obra) => diasEntre(obra.fecha, hoyISO()) <= 14 && diasEntre(obra.fecha, hoyISO()) >= 0;
+  let obrasVistas = almacen.leer("obras_vistas", []);
+  let misVotos = almacen.leer("votos", {});
+  const datos = {
+    novedades: typeof NOVEDADES !== "undefined" ? NOVEDADES : [],
+    verso: typeof VERSO_SEMANA !== "undefined" ? VERSO_SEMANA : null,
+    encuesta: typeof ENCUESTA !== "undefined" ? ENCUESTA : null,
+    comentarios: typeof COMENTARIOS !== "undefined" ? COMENTARIOS : [],
+    lectorDelMes: typeof LECTOR_DEL_MES !== "undefined" ? LECTOR_DEL_MES : null
+  };
+
+  // Tablón: anuncios escritos a mano + una entrada automática por cada obra publicada
+  function entradasTablon() {
+    const obras = OBRAS.map((o) => ({
+      fecha: o.fecha, obra: true,
+      titulo: `Nueva obra: «${o.titulo}»`,
+      texto: `${autorPorId(o.autor).nombre} publicó ${o.tipo === "libro" ? (o.formato === "verso" ? "un poemario" : "un libro") : o.tipo === "poema" ? "un poema" : o.tipo === "frase" ? "una frase" : "un escrito"}. ${o.descripcion || ""}`,
+      enlace: "#/obra/" + o.id, textoEnlace: "Leer ahora"
+    }));
+    return [...datos.novedades, ...obras].sort((a, b) => b.fecha.localeCompare(a.fecha));
+  }
+  function entradaTablon(e) {
+    return `
+      <article class="anuncio revelar">
+        <p class="anuncio__fecha"><time datetime="${esc(e.fecha)}">${formatoFecha(e.fecha)}</time>${e.obra ? ' · <span class="sello sello--claro">Obra nueva</span>' : ""}</p>
+        <h3>${esc(e.titulo)}</h3>
+        <p>${esc(e.texto)}</p>
+        ${e.enlace ? `<a class="boton" href="${esc(e.enlace)}">${esc(e.textoEnlace || "Ver más")}</a>` : ""}
+      </article>`;
+  }
+  function vistaNovedades() {
+    const entradas = entradasTablon();
+    return `
+      <section class="seccion contenedor angosto">
+        <h1>Tablón de anuncios</h1>
+        <p class="suave">Las novedades de Reencuentros del destino, de la más reciente a la más antigua.</p>
+        <div class="tablon">${entradas.length ? entradas.map(entradaTablon).join("") : `<div class="vacio">Aún no hay anuncios.</div>`}</div>
+      </section>`;
+  }
+
+  // Aviso de obra nueva: aparece arriba mientras el lector no la haya visto
+  function actualizarAvisoObra(seccion, partes) {
+    const caja = $("#aviso-obra");
+    if (!caja) return;
+    if (seccion === "obra" && partes[1] && !obrasVistas.includes(partes[1])) {
+      obrasVistas = [...obrasVistas, partes[1]];
+      almacen.guardar("obras_vistas", obrasVistas);
+    }
+    const nueva = [...OBRAS].sort((a, b) => b.fecha.localeCompare(a.fecha)).find((o) => esNueva(o) && !obrasVistas.includes(o.id));
+    if (!nueva) { caja.hidden = true; caja.innerHTML = ""; return; }
+    caja.innerHTML = `
+      <div class="contenedor aviso-obra__fila">
+        <p><span class="sello">Obra nueva</span> <strong>«${esc(nueva.titulo)}»</strong> de ${esc(autorPorId(nueva.autor).nombre)}</p>
+        <div class="grupo-botones">
+          <a class="boton boton--vino" href="#/obra/${esc(nueva.id)}">Leer ahora</a>
+          <button type="button" class="boton-icono" data-accion="cerrar-aviso-obra" data-obra="${esc(nueva.id)}" aria-label="Cerrar aviso">×</button>
+        </div>
+      </div>`;
+    caja.hidden = false;
+  }
+
+  /* Formularios que se envían por correo. campos: [{ nombre, etiqueta, tipo, requerido, max, opciones, valor, ayuda }] */
+  function formularioCorreo({ id, asunto, campos, boton, permiso, despues }) {
+    const campo = (c) => {
+      const req = c.requerido ? "required" : "";
+      const fid = `${id}-${c.nombre}`;
+      if (c.tipo === "textarea") return `<div class="campo"><label for="${fid}">${esc(c.etiqueta)}</label><textarea id="${fid}" name="${c.nombre}" data-etiqueta="${esc(c.etiqueta)}" maxlength="${c.max || 1500}" ${req} style="min-height:${c.alto || 120}px;font-family:var(--serif-texto)">${esc(c.valor || "")}</textarea>${c.ayuda ? `<p class="ayuda">${esc(c.ayuda)}</p>` : ""}</div>`;
+      if (c.tipo === "select") return `<div class="campo"><label for="${fid}">${esc(c.etiqueta)}</label><select id="${fid}" name="${c.nombre}" data-etiqueta="${esc(c.etiqueta)}" ${req}>${c.opciones.map((o) => `<option value="${esc(o.valor)}" ${o.valor === c.valor ? "selected" : ""}>${esc(o.texto)}</option>`).join("")}</select></div>`;
+      if (c.tipo === "radio") return `<fieldset class="opciones-voto"><legend>${esc(c.etiqueta)}</legend>${c.opciones.map((o, i) => `
+        <label class="opcion-voto"><input type="radio" name="${c.nombre}" value="${esc(o.valor)}" data-etiqueta="${esc(c.etiqueta)}" ${i === 0 && c.requerido ? "required" : ""}> <span>${esc(o.texto)}</span></label>`).join("")}</fieldset>`;
+      return `<div class="campo"><label for="${fid}">${esc(c.etiqueta)}</label><input id="${fid}" name="${c.nombre}" data-etiqueta="${esc(c.etiqueta)}" maxlength="${c.max || 80}" ${req} ${c.nombre === "nombre" ? 'autocomplete="name"' : ""}></div>`;
+    };
+    return `
+      <form class="formulario formulario--correo" id="${id}" data-envio="correo" data-asunto="${esc(asunto)}" ${despues ? `data-despues="${esc(despues)}"` : ""} novalidate>
+        ${campos.map(campo).join("")}
+        ${permiso ? `<label class="permiso"><input type="checkbox" name="permiso" required> <span>${esc(permiso)}</span></label>` : ""}
+        <p class="error" role="alert"></p>
+        <div class="grupo-botones">
+          <button class="boton boton--vino" type="submit">${esc(boton || "Enviar por correo")}</button>
+          <button class="boton" type="button" data-accion="copiar-envio">Copiar</button>
+        </div>
+        <p class="ayuda">Se abrirá tu programa de correo con el mensaje listo para <strong>${esc(CONFIG.correoContacto)}</strong>. Si no se abre, pulsa «Copiar» y pégalo en un correo.</p>
+      </form>`;
+  }
+  // Revisa el formulario y arma el correo; devuelve null si falta algo
+  function prepararEnvio(form) {
+    const error = $(".error", form);
+    const lineas = [];
+    for (const el of form.querySelectorAll("[name]")) {
+      if (el.type === "radio" && !el.checked) continue;
+      if (el.name === "permiso") continue;
+      const valor = el.value.trim();
+      const requerido = el.required || (el.type === "radio" && form.querySelector(`[name="${el.name}"][required]`));
+      if (requerido && !valor) { error.textContent = `Completa: ${el.dataset.etiqueta}.`; el.focus(); return null; }
+      if (valor) lineas.push(`${el.dataset.etiqueta}: ${el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.type === "radio" ? el.parentElement.textContent.trim() : valor}`);
+    }
+    if (form.querySelector('[type="radio"][required]') && !form.querySelector('[type="radio"]:checked')) {
+      error.textContent = "Elige una opción."; return null;
+    }
+    const permiso = form.querySelector('[name="permiso"]');
+    if (permiso && !permiso.checked) { error.textContent = "Marca la casilla de permiso para enviar."; return null; }
+    if (permiso) lineas.push("Doy permiso para publicar mi nombre y mi texto en Reencuentros del destino.");
+    error.textContent = "";
+    return { asunto: form.dataset.asunto, cuerpo: lineas.join("\n\n") };
+  }
+  document.addEventListener("submit", (e) => {
+    const form = e.target.closest('[data-envio="correo"]');
+    if (!form) return;
+    e.preventDefault();
+    const envio = prepararEnvio(form);
+    if (!envio) return;
+    location.href = `mailto:${CONFIG.correoContacto}?subject=${encodeURIComponent(envio.asunto)}&body=${encodeURIComponent(envio.cuerpo)}`;
+    if (form.dataset.despues === "voto") registrarVoto(form);
+  });
+  function registrarVoto(form) {
+    const marcada = form.querySelector('[type="radio"]:checked');
+    if (!marcada || !datos.encuesta) return;
+    misVotos[datos.encuesta.id] = marcada.value;
+    almacen.guardar("votos", misVotos);
+    setTimeout(() => render(true), 400);
+  }
+
+  // Verso de la semana (portada)
+  function bloqueVersoSemana() {
+    const v = datos.verso;
+    if (!v) return "";
+    const autor = autorPorId(v.autor);
+    const obra = v.obra && obraPorId(v.obra);
+    return `
+      <div class="hoja verso-semana">
+        <p class="antetitulo">Verso de la semana · ${esc(v.semana)}</p>
+        <blockquote class="verso-semana__verso">${esc(v.verso)}</blockquote>
+        <p class="suave">— ${esc(autor ? autor.nombre : "")}${obra ? `, en <a href="#/obra/${esc(obra.id)}${v.cap ? "?cap=" + v.cap : ""}">${esc(obra.tipo === "libro" && v.cap ? obra.capitulos[v.cap - 1].titulo : obra.titulo)}</a>` : ""}</p>
+        <h3 style="margin-top:1.5rem">¿Cómo seguirías este verso?</h3>
+        <p>Escribe dos o tres versos que lo continúen. Las continuaciones más bonitas aparecerán aquí, con tu nombre.</p>
+        ${v.continuaciones.length ? `<div class="continuaciones">${v.continuaciones.slice(-3).map((c) => `
+          <figure class="continuacion"><blockquote>${esc(c.texto)}</blockquote><figcaption>— ${esc(c.nombre)}</figcaption></figure>`).join("")}</div>` : ""}
+        <details class="desplegable">
+          <summary class="boton">Continuar el verso</summary>
+          ${formularioCorreo({
+            id: "form-verso", asunto: "Continuación del verso de la semana",
+            boton: "Enviar mi continuación",
+            campos: [
+              { nombre: "nombre", etiqueta: "Tu nombre", requerido: true, max: 60 },
+              { nombre: "versos", etiqueta: "Tus versos", tipo: "textarea", requerido: true, max: 600 }
+            ],
+            permiso: "Acepto que mi nombre y mis versos se publiquen en la página si son elegidos."
+          })}
+        </details>
+      </div>`;
+  }
+
+  // Encuesta
+  function bloqueEncuesta() {
+    const en = datos.encuesta;
+    if (!en) return "";
+    const total = en.opciones.reduce((n, o) => n + (o.votos || 0), 0);
+    const cerrada = en.cierre && hoyISO() > en.cierre;
+    const miVoto = misVotos[en.id];
+    const resultados = total ? `
+      <div class="resultados" aria-label="Resultados">
+        ${en.opciones.map((o) => {
+          const pct = Math.round(((o.votos || 0) / total) * 100);
+          return `<div class="resultado"><div class="resultado__fila"><span>${esc(o.texto)}${miVoto === o.id ? " · tu voto" : ""}</span><strong>${pct}%</strong></div><div class="resultado__barra"><span style="width:${pct}%"></span></div></div>`;
+        }).join("")}
+        <p class="ayuda">${total} ${total === 1 ? "voto contado" : "votos contados"}. Los resultados se actualizan cuando Heberto cuenta los votos que llegan por correo.</p>
+      </div>` : "";
+    let cuerpo;
+    if (cerrada) cuerpo = `<p><strong>La encuesta ya cerró.</strong> ¡Gracias por participar!</p>`;
+    else if (miVoto) cuerpo = `<p><strong>¡Gracias por votar!</strong> Elegiste «${esc((en.opciones.find((o) => o.id === miVoto) || {}).texto || "")}». Si no llegaste a enviar el correo, puedes <button type="button" class="enlace" data-accion="votar-de-nuevo">votar de nuevo</button>.</p>`;
+    else cuerpo = formularioCorreo({
+      id: "form-encuesta", asunto: `Voto en la encuesta: ${en.pregunta}`, boton: "Enviar mi voto", despues: "voto",
+      campos: [{ nombre: "voto", etiqueta: "Mi voto", tipo: "radio", requerido: true, opciones: en.opciones.map((o) => ({ valor: o.id, texto: o.texto })) },
+               { nombre: "nombre", etiqueta: "Tu nombre (opcional)", max: 60 }]
+    });
+    return `
+      <div class="hoja encuesta">
+        <p class="antetitulo">Encuesta${en.cierre && !cerrada ? " · cierra el " + formatoFecha(en.cierre) : ""}</p>
+        <h3 style="font-size:1.6rem">${esc(en.pregunta)}</h3>
+        ${cuerpo}
+        ${resultados}
+      </div>`;
+  }
+
+  // Reto del mes
+  function textoPlazo() {
+    if (!RETO.fechaLimite) return "";
+    const d = diasEntre(hoyISO(), RETO.fechaLimite);
+    return d < 0 ? "Reto cerrado" : d === 0 ? "Último día" : `Quedan ${d} ${d === 1 ? "día" : "días"}`;
+  }
+
+  // Comentarios publicados de una obra, del más antiguo al más nuevo
+  const comentariosDe = (id) => datos.comentarios.filter((c) => c.obra === id).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const nombreReaccion = (id) => (REACCIONES.find((r) => r.id === id) || {}).texto || "";
+  function tarjetaComentario(c, sello) {
+    return `
+      <figure class="comentario">
+        ${sello ? `<span class="sello sello--claro">${esc(sello)}</span>` : ""}
+        ${c.texto ? `<blockquote>${esc(c.texto)}</blockquote>` : ""}
+        <figcaption><strong>${esc(c.nombre)}</strong>${c.reaccion ? " · " + esc(nombreReaccion(c.reaccion)) : ""} · <time datetime="${esc(c.fecha)}">${formatoFecha(c.fecha)}</time>${c.obraTitulo ? ` · en <a href="#/obra/${esc(c.obra)}">${esc(c.obraTitulo)}</a>` : ""}</figcaption>
+      </figure>`;
+  }
+  function seccionComentarios(obra, miReaccion) {
+    const lista = comentariosDe(obra.id);
+    const primeraReaccion = lista[0];
+    const primerComentario = lista.find((c) => c.texto);
+    return `
+      <section class="comentarios" aria-labelledby="titulo-comentarios">
+        <h2 id="titulo-comentarios" style="font-size:1.3rem;margin-top:2.5rem">Lo que dicen los lectores</h2>
+        ${lista.length ? lista.map((c) => tarjetaComentario(c, c === primeraReaccion ? "Primera reacción" : c === primerComentario ? "Primer comentario" : "")).join("")
+          : `<p class="suave">Todavía nadie ha comentado esta obra. <strong>¡Sé la primera reacción!</strong></p>`}
+        <details class="desplegable">
+          <summary class="boton">Dejar mi reacción o comentario</summary>
+          ${formularioCorreo({
+            id: "form-comentario", asunto: `Comentario sobre «${obra.titulo}»`, boton: "Enviar por correo",
+            campos: [
+              { nombre: "nombre", etiqueta: "Tu nombre", requerido: true, max: 60 },
+              { nombre: "reaccion", etiqueta: "¿Qué te hizo sentir?", tipo: "select", valor: miReaccion || "conmovio", opciones: REACCIONES.map((r) => ({ valor: r.id, texto: r.texto })) },
+              { nombre: "comentario", etiqueta: "Tu comentario (opcional)", tipo: "textarea", max: 1000 }
+            ],
+            permiso: "Acepto que mi nombre y mi comentario se publiquen en la página. Mi correo no se publicará."
+          })}
+        </details>
+      </section>`;
+  }
+
+  // Espacio de lectores
+  function vistaLectores() {
+    const conTitulo = (c) => ({ ...c, obraTitulo: (obraPorId(c.obra) || {}).titulo });
+    const primeras = OBRAS.map((o) => comentariosDe(o.id)[0]).filter(Boolean).map(conTitulo);
+    const primerosComentarios = OBRAS.map((o) => comentariosDe(o.id).find((c) => c.texto)).filter(Boolean).map(conTitulo);
+    const recientes = [...datos.comentarios].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 6).map(conTitulo);
+    const l = datos.lectorDelMes;
+    return `
+      <section class="seccion contenedor">
+        <h1>Espacio de lectores</h1>
+        <p class="suave" style="max-width:60ch">Este rincón es de quienes leen. Reacciona y comenta desde cada obra (botón «Dejar mi reacción o comentario»): los mensajes llegan a Heberto y los que tengan tu permiso se publican aquí.</p>
+
+        <div class="dos-columnas" style="margin-top:2rem;align-items:start">
+          <div class="hoja lector-mes">
+            <p class="antetitulo">Mejor lector del mes</p>
+            ${l ? `<div class="autor-fila"><div class="avatar color-oro" aria-hidden="true">${esc(l.nombre.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase())}</div>
+                <div><h2 style="margin:0">${esc(l.nombre)}</h2><p class="suave" style="margin:0">${esc(l.mes)}</p></div></div>
+                <p style="margin-top:1rem;font-family:var(--serif-texto)">${esc(l.motivo)}</p>`
+              : `<h2 style="font-size:1.5rem">¡Este lugar puede ser tuyo!</h2>
+                <p style="font-family:var(--serif-texto)">Cada mes reconoceremos al lector que más acompañe la página: quien comente, continúe el verso de la semana, vote en la encuesta o participe en el reto.</p>`}
+          </div>
+          ${bloqueEncuesta()}
+        </div>
+
+        <h2 style="margin-top:3rem">Primeras reacciones</h2>
+        <p class="suave">El primer lector que reaccionó a cada obra.</p>
+        ${primeras.length ? `<div class="rejilla-comentarios">${primeras.map((c) => tarjetaComentario(c, "Primera reacción")).join("")}</div>`
+          : `<div class="vacio">Aún no hay reacciones publicadas. <a href="#/biblioteca"><strong>Elige una obra</strong></a> y sé el primero.</div>`}
+
+        <h2 style="margin-top:3rem">Primeros comentarios</h2>
+        <p class="suave">El primer comentario escrito sobre cada obra.</p>
+        ${primerosComentarios.length ? `<div class="rejilla-comentarios">${primerosComentarios.map((c) => tarjetaComentario(c, "Primer comentario")).join("")}</div>`
+          : `<div class="vacio">Aún no hay comentarios publicados. ¡El primero puede ser el tuyo!</div>`}
+
+        ${recientes.length > 2 ? `<h2 style="margin-top:3rem">Comentarios recientes</h2><div class="rejilla-comentarios">${recientes.map((c) => tarjetaComentario(c)).join("")}</div>` : ""}
+
+        <div class="dos-columnas" style="margin-top:3rem;align-items:start">
+          ${bloqueVersoSemana()}
+          <div class="reto">
+            <p class="antetitulo">Reto del mes · ${esc(RETO.mes || "")}</p>
+            <h2 style="font-size:1.8rem">${esc(RETO.tema || RETO.enunciado)}</h2>
+            ${RETO.palabra ? `<p>Palabra del mes: <strong class="palabra-mes">${esc(RETO.palabra)}</strong></p>` : ""}
+            <p>${esc(textoPlazo())}</p>
+            <a class="boton" href="#/aprende/retos">Ver el reto</a>
+          </div>
+        </div>
+      </section>`;
+  }
+
   /* Acciones de botones (un solo "escuchador" para toda la página) */
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-accion]");
@@ -727,6 +1037,24 @@
       if (navigator.share) navigator.share(datos).catch(() => {});
       else copiar(datos.url, "Enlace copiado. ¡Compártelo donde quieras!");
     }
+    if (accion === "cerrar-aviso-obra") {
+      obrasVistas = [...obrasVistas, b.dataset.obra];
+      almacen.guardar("obras_vistas", obrasVistas);
+      $("#aviso-obra").hidden = true;
+    }
+    if (accion === "copiar-envio") {
+      const form = b.closest("form");
+      const envio = form && prepararEnvio(form);
+      if (envio) {
+        copiar(`Para: ${CONFIG.correoContacto}\nAsunto: ${envio.asunto}\n\n${envio.cuerpo}`, "Mensaje copiado. Pégalo en un correo.");
+        if (form.dataset.despues === "voto") registrarVoto(form);
+      }
+    }
+    if (accion === "votar-de-nuevo" && datos.encuesta) {
+      delete misVotos[datos.encuesta.id];
+      almacen.guardar("votos", misVotos);
+      render(true);
+    }
     if (accion === "copiar-frase") {
       const seleccion = String(window.getSelection() || "").trim();
       if (!seleccion) { avisar("Primero selecciona una frase del texto."); return; }
@@ -756,7 +1084,9 @@
       aprende: () => vistaAprende(partes[1]),
       publicar: () => vistaPublicar(params),
       estanteria: () => vistaEstanteria(),
-      acerca: () => vistaAcerca(partes[1], params)
+      acerca: () => vistaAcerca(partes[1], params),
+      novedades: () => vistaNovedades(),
+      lectores: () => vistaLectores()
     };
     const y = window.scrollY;
     const extra = vistasExtra[seccion];
@@ -773,6 +1103,7 @@
     menu.classList.remove("abierto"); botonMenu.setAttribute("aria-expanded", "false");
 
     activarFiltros(); activarContacto(); activarEnvioObra();
+    actualizarAvisoObra(seccion, partes);
     alDibujar.forEach((fn) => { try { fn(seccion, partes, params); } catch (err) { console.error(err); } });
     if (mantenerScroll) window.scrollTo(0, y);
     else { window.scrollTo(0, 0); if (seccion) main.focus({ preventScroll: true }); }

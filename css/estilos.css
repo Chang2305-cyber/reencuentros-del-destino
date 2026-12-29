@@ -232,3 +232,48 @@ html.nocturno .error { color: #F2A3AB; }
 /* Colecciones: espacios aparte dentro de "Obras publicadas" (p. ej. «Versos al mundo») */
 .coleccion { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--linea); }
 .coleccion__titulo { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: .2rem 0 .4rem; font-style: italic; }
+
+/* ===== 12. COMUNIDAD: novedades, aviso de obra nueva, verso, encuesta y lectores ===== */
+.color-oro { background: var(--oro, #B08433); }
+.sello { display: inline-block; background: var(--oro, #B08433); color: #1A1714; font-family: var(--sans, Inter, sans-serif); font-style: normal; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 999px; }
+.sello--claro { background: transparent; color: var(--vino); border: 1px solid currentColor; }
+.sello--portada { position: absolute; top: .8rem; right: .8rem; }
+.tarjeta__portada { position: relative; }
+/* Aviso de obra nueva (debajo de la cabecera) */
+.aviso-obra { background: var(--papel); border-bottom: 1px solid var(--linea); }
+.aviso-obra__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; flex-wrap: wrap; }
+.aviso-obra__fila p { margin: 0; }
+.aviso-obra .boton { min-height: 38px; padding: .3rem 1rem; }
+/* Tablón */
+.tablon { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.anuncio { background: var(--papel); border: 1px solid var(--linea); border-left: 4px solid var(--oro, #B08433); border-radius: var(--radio); padding: 1.5rem; }
+.anuncio h3 { margin: .2rem 0 .5rem; }
+.anuncio__fecha { font-size: .85rem; color: var(--suave); margin: 0; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+/* Verso de la semana */
+.verso-semana__verso { font-family: var(--serif-titulos); font-style: italic; font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.4; white-space: pre-line; margin: .5rem 0 .8rem; }
+.continuaciones { display: grid; gap: .8rem; margin: 1rem 0; }
+.continuacion, .comentario { margin: 0; padding: 1rem 1.2rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--fondo); }
+.continuacion blockquote, .comentario blockquote { margin: 0 0 .5rem; font-family: var(--serif-texto); white-space: pre-line; }
+.continuacion figcaption, .comentario figcaption { font-size: .9rem; color: var(--suave); }
+.comentario { margin-bottom: .8rem; }
+.comentario .sello { margin-bottom: .6rem; }
+.rejilla-comentarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+/* Formularios desplegables */
+.desplegable { margin-top: 1.2rem; }
+.desplegable > summary { list-style: none; cursor: pointer; display: inline-flex; }
+.desplegable > summary::-webkit-details-marker { display: none; }
+.desplegable[open] > summary { margin-bottom: 1rem; }
+.permiso { display: flex; gap: .6rem; align-items: flex-start; font-size: .95rem; }
+.permiso input { min-height: auto; margin-top: .3rem; }
+/* Encuesta */
+.opciones-voto { border: 0; padding: 0; margin: 0 0 1rem; display: grid; gap: .5rem; }
+.opciones-voto legend { font-weight: 600; margin-bottom: .5rem; }
+.opcion-voto { display: flex; gap: .7rem; align-items: center; padding: .7rem 1rem; border: 1px solid var(--linea); border-radius: var(--radio); cursor: pointer; background: var(--fondo); }
+.opcion-voto:has(input:checked) { border-color: var(--vino); box-shadow: inset 0 0 0 1px var(--vino); }
+.opcion-voto input { min-height: auto; accent-color: var(--vino); }
+.resultados { margin-top: 1.2rem; display: grid; gap: .7rem; }
+.resultado__fila { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+.resultado__barra { height: 8px; background: var(--linea); border-radius: 999px; overflow: hidden; margin-top: .3rem; }
+.resultado__barra span { display: block; height: 100%; background: var(--vino); }
+.enlace { background: none; border: 0; padding: 0; color: var(--vino); text-decoration: underline; font: inherit; cursor: pointer; min-height: auto; }
+.palabra-mes { font-family: var(--serif-titulos); font-style: italic; font-size: 1.2em; }
